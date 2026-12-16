@@ -1,0 +1,11 @@
+build/
+.DS_Store
+*.alfredworkflow
+*.alfredworkflow.sha256
+__pycache__/
+.env
+.env.*
+*.p12
+*.key
+*.pem
+*.keychain-db
