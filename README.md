@@ -39,11 +39,12 @@ Run `make test` and `make build` with Xcode Command Line Tools and Python 3 inst
 
 In GitHub Releases, download `Authenticator.alfredworkflow` and its `.sha256` file from the same release. From the download directory, run `shasum -a 256 -c Authenticator.alfredworkflow.sha256` before importing. The package is ad hoc signed and has no Apple notarization.
 
-Pull requests, pushes to `main`, and manual runs build and test on Apple silicon. Download the **Authenticator** artifact from the Actions run for a preview build. Preview artifacts expire after 14 days.
+Only pushes of version tags such as `v1.2.4` trigger GitHub Actions. Branch pushes and pull requests skip the workflow.
 
-To publish a stable release, set `VERSION` to the desired major.minor.patch version and increment `CFBundleVersion` in `build.py` for each new build. Merge the changes, confirm CI passes, then run these commands from a clean, up-to-date `main`.
+To release, update `VERSION` to the next major.minor.patch version and increment `CFBundleVersion` in `build.py`. Run `make test && make build` locally and try the package in Alfred. Commit the tested changes, then run these commands from a clean `main`.
 
 ```sh
+git push origin main
 tag="v$(cat VERSION)"
 git tag -a "$tag" -m "Authenticator $tag"
 git push origin "$tag"
